@@ -46,6 +46,13 @@ Clicar
     Wait Until Element Is Enabled    ${loc}
     Click Element    ${loc}
 
+Clicar sem esperar
+    [Documentation]    Clique rápido (sem esperar habilitar). Se o elemento for re-renderizado entre localizar e
+    ...                clicar (StaleElementReference), o clique não aconteceu, então repetir é seguro.
+    [Arguments]    ${data_test}
+    ${loc}=    Elemento    ${data_test}
+    Wait Until Keyword Succeeds    5x    50ms    Click Element    ${loc}
+
 Digitar
     [Arguments]    ${data_test}    ${texto}
     ${loc}=    Elemento    ${data_test}
@@ -133,3 +140,38 @@ Chamada da API
         IF    '${c}[resource]' == '${recurso}'    RETURN    ${c}
     END
     Fail    Nenhuma chamada ao recurso ${recurso}
+
+# ---------- Eventos (broker mock da demo) ----------
+Publicar evento
+    [Documentation]    Injeta um evento direto no broker (simula outro serviço/produtor). Retorna o evento.
+    [Arguments]    ${tipo}    ${payload}    ${meta}=${{ {} }}
+    ${evt}=    Execute Javascript    return window.__bus.publish(arguments[0], arguments[1], arguments[2])
+    ...    ARGUMENTS    ${tipo}    ${payload}    ${meta}
+    RETURN    ${evt}
+
+Eventos
+    [Documentation]    Eventos do log filtrados por tipo, status e (opcional) correlationId.
+    [Arguments]    ${tipo}    ${status}=DELIVERED    ${correlation_id}=${EMPTY}
+    ${lista}=    Execute Javascript
+    ...    return window.__events().filter(e => e.type === arguments[0] && e.status === arguments[1] && (!arguments[2] || e.correlationId === arguments[2]))
+    ...    ARGUMENTS    ${tipo}    ${status}    ${correlation_id}
+    RETURN    ${lista}
+
+Quantidade de eventos deve ser no mínimo
+    [Arguments]    ${tipo}    ${quantidade}    ${status}    ${correlation_id}
+    ${lista}=    Eventos    ${tipo}    ${status}    ${correlation_id}
+    ${n}=    Get Length    ${lista}
+    Should Be True    ${n} >= ${quantidade}    Aguardando ${quantidade}x evento "${tipo}" [${status}], houve ${n}
+    RETURN    ${lista}
+
+Aguardar evento
+    [Documentation]    Polling (nunca sleep) até o evento aparecer ${quantidade} vezes no log. Retorna o primeiro.
+    [Arguments]    ${tipo}    ${status}=DELIVERED    ${correlation_id}=${EMPTY}    ${quantidade}=1
+    ${lista}=    Wait Until Keyword Succeeds    5s    100ms
+    ...    Quantidade de eventos deve ser no mínimo    ${tipo}    ${quantidade}    ${status}    ${correlation_id}
+    RETURN    ${lista}[0]
+
+Quantidade de eventos deve ser
+    [Arguments]    ${tipo}    ${esperado}
+    ${lista}=    Eventos    ${tipo}
+    Length Should Be    ${lista}    ${esperado}

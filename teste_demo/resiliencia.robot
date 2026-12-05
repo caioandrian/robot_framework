@@ -30,3 +30,20 @@ Reseta o ambiente para os dados da API
     Deve conter    orders    Nenhum pedido
     Texto deve ser    stock-p1    Estoque: 10
     Page Should Not Contain Element    css:[data-test="log-row"]
+
+Notificação aparece também em outra aba aberta do navegador
+    [Documentation]    Testado: Ana está com o fórum aberto em duas abas; Carla responde ao tópico dela pela primeira | Esperado: a segunda aba também mostra a notificação e a resposta, sem precisar recarregar
+    Abrir demo    aba=#forum
+    ${principal}=    Switch Window    MAIN
+    Execute Javascript    window.open('/#forum', 'outra-aba')
+    Switch Window    NEW
+    Texto deve ser    notif-badge    0
+    Switch Window    ${principal}
+    Selecionar    forum-author    Carla
+    Digitar    reply-input-t1    Vi pela outra aba?
+    Clicar    reply-btn-t1
+    Switch Window    NEW
+    Texto deve ser    notif-badge    1
+    Deve conter    replies-t1    Vi pela outra aba?
+    Close Window
+    Switch Window    ${principal}

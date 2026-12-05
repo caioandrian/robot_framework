@@ -43,3 +43,13 @@ Recusa pagamento acima de R$ 1000 com produtos mockados
     Texto deve ser    order-status    REJECTED
     Deve conter    order    Pagamento recusado
     Texto deve ser    stock-p9    Estoque: 5
+
+Clique duplo em "Finalizar compra" não gera pedido duplicado
+    [Documentation]    Testado: o cliente clica duas vezes seguidas, rapidamente, no botão "Finalizar compra" | Esperado: apenas UM pedido é criado e cobrado
+    Abrir demo
+    Adicionar ao carrinho    p3    1
+    ${btn}=    Elemento    checkout-btn
+    Double Click Element    ${btn}
+    Aguardar evento    OrderConfirmed
+    Quantidade de eventos deve ser    OrderCreated    1
+    Quantidade deve ser    [data-test="order"]    1
