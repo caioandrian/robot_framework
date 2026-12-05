@@ -1,1 +1,5 @@
 node_modules
+# Demo: saídas locais do Robot (o CI publica log/report em app/report/robot/)
+results/demo/
+app/report/robot/
+__pycache__/

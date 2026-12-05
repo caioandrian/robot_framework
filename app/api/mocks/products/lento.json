@@ -1,0 +1,3 @@
+{ "status": 200, "delay": 1500, "body": [
+  { "id": "p9", "name": "Notebook", "price": 1500, "stock": 5 }
+] }

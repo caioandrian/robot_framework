@@ -181,3 +181,16 @@ Por favor, instale usando o comando via terminal.
 **Como inspecionar elementos no Windows?**
 > Baixar o programa https://docs.microsoft.com/en-us/windows/win32/winauto/inspect-objects <br/>
 > ou https://accessibilityinsights.io/
+
+<br/>
+
+### ---- Demo interativa (E2E funcional + mock e contrato de API) ----
+Publicada no GitHub Pages: https://caioandrian.github.io/robot_framework/
+
+- `app/` — demo (Loja, Banco, Fórum) com dados de `app/api/*.json`; todos os elementos usam `data-test`.
+- **Mock de API**: cada recurso pode ser trocado por um cenário na URL (ex.: `?products=500`, `?products=lento`, `?accounts=baixo-saldo`). Os cenários ficam em `app/api/mocks/<recurso>/<cenario>.json` no formato `{ status, delay, body }`, e cada chamada é registrada em `window.__apiCalls` para os testes validarem status, URL e tempo.
+- `teste_demo/` — suítes Robot Framework (SeleniumLibrary + RequestsLibrary): loja, banco, fórum, API mockada, contrato da API, resiliência e relatório. Keywords em `page_objects/demo/base.resource`.
+- `python run_demo.py` — sobe a demo em `localhost:5173`, roda a suíte e gera `app/report/results.json` (via `tools/robot_to_report.py`), exibido na aba **Robot** da página.
+- `.github/workflows/pages.yml` — roda a suíte a cada push na `main` e publica a demo, com o `log.html`/`report.html` do Robot em `/report/robot/`.
+
+Pré-requisitos: `pip install -r requirements-demo.txt` e Google Chrome instalado.

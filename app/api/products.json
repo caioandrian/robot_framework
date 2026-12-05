@@ -1,0 +1,5 @@
+[
+  { "id": "p1", "name": "Camiseta", "price": 50, "stock": 10 },
+  { "id": "p2", "name": "Caneca", "price": 30, "stock": 0 },
+  { "id": "p3", "name": "Boné", "price": 40, "stock": 3 }
+]

@@ -1,0 +1,4 @@
+{ "status": 200, "delay": 0, "body": [
+  { "id": "t1", "title": "Post da Ana", "author": "Ana", "replies": [], "likes": 0, "liked": false },
+  { "id": "t2", "title": "Post do Bruno", "author": "Bruno", "replies": [], "likes": 2, "liked": false }
+] }

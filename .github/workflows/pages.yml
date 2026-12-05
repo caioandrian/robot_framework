@@ -1,0 +1,57 @@
+name: Testes Robot Framework + Deploy demo no GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-demo.txt
+      - run: pip install -r requirements-demo.txt
+      # Sobe a demo, roda teste_demo/ (Chrome headless já vem no runner) e gera app/report/results.json.
+      # Falhas não bloqueiam a publicação do relatório.
+      - name: Rodar suíte demo (E2E + mock e contrato de API)
+        run: python run_demo.py
+        continue-on-error: true
+      # log.html/report.html nativos do Robot também ficam publicados em /report/robot/
+      - name: Publicar log e report do Robot junto com a demo
+        run: |
+          mkdir -p app/report/robot
+          cp results/demo/log.html results/demo/report.html app/report/robot/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: robot-results
+          path: results/demo
+          if-no-files-found: ignore
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: app
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

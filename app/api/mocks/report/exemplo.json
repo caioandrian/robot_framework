@@ -1,0 +1,45 @@
+{
+  "status": 200,
+  "delay": 0,
+  "body": {
+    "tool": "robot",
+    "generatedAt": "2026-12-01T12:00:00.000Z",
+    "status": "failed",
+    "duration": 4200,
+    "totals": {
+      "total": 2,
+      "passed": 1,
+      "failed": 1,
+      "skipped": 0,
+      "flaky": 0
+    },
+    "tests": [
+      {
+        "area": "Loja",
+        "file": "teste_demo/loja.robot",
+        "suite": "Loja",
+        "title": "caso que passa",
+        "status": "passed",
+        "duration": 1200,
+        "retries": 0,
+        "tested": "Algo",
+        "expected": "Funcionar",
+        "obtained": "Comportamento conforme o esperado.",
+        "technicalError": null
+      },
+      {
+        "area": "Loja",
+        "file": "teste_demo/loja.robot",
+        "suite": "Loja",
+        "title": "caso que falha",
+        "status": "failed",
+        "duration": 3000,
+        "retries": 1,
+        "tested": "Outra coisa",
+        "expected": "Funcionar",
+        "obtained": "O elemento esperado não apareceu na tela.",
+        "technicalError": "AssertionError"
+      }
+    ]
+  }
+}

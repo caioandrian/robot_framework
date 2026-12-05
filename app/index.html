@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Robot Framework — Demo interativa</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header>
+    <h1 data-test="app-title">Robot Framework Demo</h1>
+    <nav data-test="tabs">
+      <button data-tab="shop" data-test="tab-shop">🛒 Loja</button>
+      <button data-tab="bank" data-test="tab-bank">🏦 Banco</button>
+      <button data-tab="forum" data-test="tab-forum">💬 Fórum</button>
+      <button data-tab="robot" data-test="tab-robot">🤖 Robot</button>
+    </nav>
+    <button data-action="reset" data-test="reset-btn" class="ghost">Resetar ambiente</button>
+  </header>
+  <div id="offline-banner" class="banner" data-test="offline-banner" hidden>Você está offline — eventos estão em fila.</div>
+
+  <div id="api-status" class="banner" data-test="api-status" hidden></div>
+
+  <main>
+    <section data-panel="shop" data-test="panel-shop">
+      <h2>Loja <span class="badge" id="cart-count" data-test="cart-count">0</span></h2>
+      <div id="products" class="grid" data-test="products"></div>
+      <h3>Carrinho</h3>
+      <ul id="cart" data-test="cart"></ul>
+      <button id="checkout-btn" data-action="checkout" data-test="checkout-btn">Finalizar compra</button>
+      <h3>Pedidos</h3>
+      <ul id="orders" data-test="orders"></ul>
+    </section>
+
+    <section data-panel="bank" data-test="panel-bank" hidden>
+      <h2>Banco</h2>
+      <div class="grid">
+        <div class="card"><h4>Alice</h4><p id="bal-alice" data-test="bal-alice"></p></div>
+        <div class="card"><h4>Bob</h4><p id="bal-bob" data-test="bal-bob"></p></div>
+      </div>
+      <div class="row">
+        <select id="tx-from" data-test="tx-from"><option>alice</option><option>bob</option></select>
+        →
+        <select id="tx-to" data-test="tx-to"><option>bob</option><option>alice</option></select>
+        <input id="tx-amount" data-test="tx-amount" type="number" placeholder="Valor" />
+        <button data-action="transfer" data-test="transfer-btn">Transferir</button>
+      </div>
+      <h3>Transferências</h3>
+      <ul id="transfers" data-test="transfers"></ul>
+    </section>
+
+    <section data-panel="forum" data-test="panel-forum" hidden>
+      <h2>Fórum
+        <button class="ghost" data-action="read-notifications" data-test="read-notifications">🔔 <span class="badge" id="notif-badge" data-test="notif-badge">0</span></button>
+      </h2>
+      <p class="muted">Logado como <strong>Ana</strong>. Escrevendo como:
+        <select id="forum-author" data-test="forum-author"><option>Bruno</option><option>Carla</option><option>Ana</option></select>
+      </p>
+      <div class="row">
+        <input id="post-title" data-test="post-title" placeholder="Título do novo tópico" />
+        <button data-action="new-post" data-test="new-post-btn">Publicar</button>
+      </div>
+      <p id="typing" class="typing" data-test="typing" hidden></p>
+      <div id="posts" data-test="posts"></div>
+    </section>
+    <section data-panel="robot" data-test="panel-robot" hidden>
+      <h2>Relatório da suíte de testes
+        <button class="ghost" data-action="reload-report" data-test="reload-report">↻ Recarregar</button>
+      </h2>
+      <div id="report" data-test="report"></div>
+    </section>
+  </main>
+
+  <aside data-test="event-log-panel">
+    <h3>Log de eventos (broker mock)</h3>
+    <table>
+      <thead><tr><th>Hora</th><th>Evento</th><th>Status</th><th>Correlation ID</th></tr></thead>
+      <tbody id="event-log" data-test="event-log"></tbody>
+    </table>
+  </aside>
+
+  <script src="js/core/store.js"></script>
+  <script src="js/core/eventBus.js"></script>
+  <script src="js/core/api.js"></script>
+  <script src="js/shop.js"></script>
+  <script src="js/bank.js"></script>
+  <script src="js/forum.js"></script>
+  <script src="js/report.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
